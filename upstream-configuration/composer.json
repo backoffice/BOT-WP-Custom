@@ -35,7 +35,7 @@
         "wpackagist-plugin/redirection": "5.10.1",
         "wpackagist-plugin/search-filter": "^1.2.18",
         "wpackagist-plugin/svg-support": "^2.6.1",
-        "wpackagist-plugin/wordpress-seo": ">=28.5",
+        "wpackagist-plugin/wordpress-seo": "^29.0",
         "wpackagist-plugin/wp-smushit": "^4.3.3",
         "wpackagist-theme/twentynineteen": "^3.4",
         "backoffice/advanced-custom-fields-pro": "^6.8.1",
