@@ -85,7 +85,6 @@
     },
     "require-dev": {
         "pantheon-systems/pantheon-wp-coding-standards": ">=3.0.2",
-        "roave/security-advisories": "dev-latest",
         "assertwell/shellcheck": "^1.0.2"
     },
     "config": {
@@ -94,7 +93,7 @@
         "process-timeout": 300,
         "allow-plugins": true,
         "platform": {
-            "php": "8.3.37"
+            "php": "8.3.38"
         }
     },
     "minimum-stability": "dev",
