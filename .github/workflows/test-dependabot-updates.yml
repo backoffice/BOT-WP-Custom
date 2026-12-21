@@ -17,15 +17,16 @@ env:
   
 jobs:
   test-composer-updates:
-    # Only run this workflow for dependabot PRs
-    if: github.actor == 'dependabot[bot]' || github.event_name == 'workflow_dispatch'
+    # Run for Dependabot PRs and automated bump PRs so required status checks fire
+    if: |
+      github.actor == 'dependabot[bot]' ||
+      github.actor == 'github-actions[bot]' ||
+      github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     
     steps:
       - name: Checkout PR code
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref }}
           
       - name: Setup PHP
         uses: shivammathur/setup-php@2.31.1
