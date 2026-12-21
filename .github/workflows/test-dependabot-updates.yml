@@ -1,10 +1,10 @@
 name: Test Dependabot Updates
 
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened]
-  workflow_dispatch:  # ADD THIS LINE
+  workflow_dispatch:
 
 
 
@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Checkout PR code
         uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
           
       - name: Setup PHP
         uses: shivammathur/setup-php@2.31.1
