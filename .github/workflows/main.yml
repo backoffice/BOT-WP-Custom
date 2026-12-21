@@ -6,7 +6,7 @@ name: Weekly Composer Bump
 
 on:
   schedule:
-   - cron: "0 12 * * *" # Wednesday at 4am UTC (day before Dependabot)
+   - cron: "0 12 * * *" # Daily at 12:00 UTC
   workflow_dispatch:
 
 
@@ -27,8 +27,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref }}
 
       - name: Setup PHP Action
         uses: shivammathur/setup-php@2.31.1
@@ -119,15 +117,32 @@ jobs:
             ${{ env.workingdir }}/vendor \
             ${{ env.workingdir }}/composer.lock
 
-      # Commit changes to both composer.json files
-      - name: Commit and push updates
+      # Commit changes to a new branch and open a PR
+      - name: Create branch and push
+        id: create-branch
         if: steps.check-root-changes.outputs.changes_detected == 'true' || steps.check-upstream-changes.outputs.changes_detected == 'true'
         run: |
           git config --global user.email "jdelong@backofficethinking.com"
           git config --global user.name "Jeremy DeLong"
+          BRANCH="automated/composer-bump-$(date +%Y%m%d-%H%M%S)"
           git add composer.json ${{ env.workingdir }}/composer.json
           git commit -m "chore: bump composer dependencies to current baseline"
-          git push
+          git checkout -b "$BRANCH"
+          git push origin "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "✅ Pushed changes to branch $BRANCH"
+
+      - name: Create pull request
+        if: steps.create-branch.outputs.branch != ''
+        run: |
+          gh pr create \
+            --repo "${{ github.repository }}" \
+            --base "${{ env.branch }}" \
+            --head "${{ steps.create-branch.outputs.branch }}" \
+            --title "chore: bump composer dependencies to current baseline" \
+            --body "Automated dependency bump by Weekly Composer Bump workflow."
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: No updates needed
         if: steps.check-root-changes.outputs.changes_detected != 'true' && steps.check-upstream-changes.outputs.changes_detected != 'true'
